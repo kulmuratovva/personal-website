@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph Repo["Repository & Engineering Docs"]
+        README["README.md & AGENTS.md"]
+        LICENSE["LICENSE (MIT)"]
+        MMDFILES["docs/diagrams/*.mmd"]
+    end
+
+    subgraph App["Static Web Application (htdocs)"]
+        INDEX["index.html"]
+        ERR404["404.html"]
+        CSS["styles.css"]
+        APPJS["app.js (Navigation & Form Validation)"]
+        I18N["i18n.js (Language Switcher)"]
+        CONTENT["content.js (KK / RU / EN Dictionary)"]
+        ICONS["assets/icons.svg"]
+    end
+
+    subgraph Runtime["Browser Runtime"]
+        DOM["DOM Renderer"]
+        STORAGE["localStorage"]
+        MAILTO["Mailto Client Handler"]
+    end
+
+    subgraph Hosting["Hosting"]
+        SERVER["InfinityFree HTTPS Server"]
+    end
+
+    SERVER --> INDEX
+    SERVER --> ERR404
+    INDEX --> CSS
+    INDEX --> APPJS
+    INDEX --> I18N
+    INDEX --> ICONS
+    I18N --> CONTENT
+    I18N --> STORAGE
+    APPJS --> MAILTO
+    DOM -.-> INDEX
