@@ -1,15 +1,13 @@
-# Certificate file slots
+# Certificate PDFs
 
-Add your own certificate PDFs to this directory when ready. The certificates page
-currently shows labeled placeholders and intentionally has no links to missing
-files. After adding a PDF, replace that certificate card's file-slot placeholder
-with a link, for example:
+The certificates page links to these local PDFs:
 
-```html
-<a class="file-slot" href="assets/certificates/introduction-to-cybersecurity.pdf">
-  <span class="file-slot-icon" aria-hidden="true">PDF</span>
-  <span>View certificate (PDF)</span>
-</a>
-```
+- `Introduction_to_Cybersecurity_certificate_anelkulmuratovaaa-gmail-com.pdf`
+- `Core_Generative_AI_Skills_certificate_anelkulmuratovaaa-gmail-com.pdf`
+- `Prompt_Like_an_Engineer_certificate_anelkulmuratovaaa-gmail-com.pdf`
+- `Introduction_to_Modern_AI_certificate_anelkulmuratovaaa-gmail-com.pdf`
+- `Build_Your_Resume_with_AI_certificate_anelkulmuratovaaa-gmail-com.pdf`
 
-Keep files you are comfortable publishing in this public website repository.
+The page uses relative links and opens each PDF in a new tab. If a file is renamed,
+update its corresponding `href` in `certificates.html` to keep that link working.
+Only publish certificate files intended to be public.

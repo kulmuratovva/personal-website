@@ -15,7 +15,7 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
 ├── index.html                 # Home and portfolio overview
 ├── education.html             # Education, languages, and selected courses
 ├── projects.html              # Academic and team projects
-├── certificates.html          # Cisco course list and certificate file slots
+├── certificates.html          # Cisco course list and local PDF links
 ├── about-contact.html         # Achievements, interests, goals, and contact form
 ├── 404.html                   # Trilingual not-found page
 ├── styles.css                 # Shared responsive styles and day/night themes
@@ -24,8 +24,8 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
 ├── app.js                     # Shared theme, navigation, reveal, and form behavior
 ├── assets/
 │   ├── icons.svg              # Custom SVG icon sprite with MIT notice
-│   ├── images/README.md       # Instructions for optional local images
-│   └── certificates/README.md # Instructions for optional certificate PDFs
+│   ├── images/                # Home portrait and instructions for project images
+│   └── certificates/         # Linked certificate PDFs and usage notes
 └── docs/
     └── diagrams/
         ├── component-architecture.mmd
@@ -34,7 +34,7 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
 
 Each HTML page loads the same local `styles.css`, `content.js`, `i18n.js`, and `app.js`. `content.js` provides all translations as a JavaScript object. `i18n.js` updates visible strings, the document language and title, translated attributes, and the active navigation item. `app.js` handles the theme, mobile navigation, optional local images, scroll reveals, and client-side contact form. No page makes external JSON requests.
 
-Optional image and certificate files are not required: built-in visuals and labeled slots remain until local files are added and enabled as described in the asset-folder READMEs.
+The home portrait and five certificate PDFs are local assets linked by relative paths. Project illustrations remain optional and use built-in SVG visuals until matching images are added and enabled as described in `assets/images/README.md`.
 
 ## Local Preview & Deployment
 
