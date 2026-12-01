@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Achievements, interests, goals, and contact information for Anel Kulmuratova.">
+    <meta name="theme-color" content="#f8fafc">
+    <title>About &amp; Contact | Anel Kulmuratova</title><link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="about">
+    <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href="index.html" data-i18n-aria="brandAria"><span class="brand-mark" aria-hidden="true">AK</span><span class="brand-name">Anel Kulmuratova</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n-aria="menuAria"><span class="menu-icon" aria-hidden="true"></span><span data-i18n="menuLabel">Menu</span></button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-i18n-aria="navAria"><a href="index.html" data-page-link="home" data-i18n="navHome">Home</a><a href="education.html" data-page-link="education" data-i18n="navEducation">Education</a><a href="projects.html" data-page-link="projects" data-i18n="navProjects">Projects</a><a href="certificates.html" data-page-link="certificates" data-i18n="navCertificates">Certificates</a><a href="about-contact.html" data-page-link="about" data-i18n="navAbout">About &amp; Contact</a></nav>
+      <div class="header-controls"><div class="language-switcher" role="group" aria-label="Choose site language" data-i18n-aria="languageAria"><button type="button" data-lang="kk" aria-pressed="false">KK</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div><button class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="themeToggleAria"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><span data-i18n="themeLight">Day</span></button></div>
+    </div></header>
+    <main id="main-content" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title" data-reveal><p class="eyebrow" data-i18n="pageEyebrowAbout">About &amp; Contact</p><h1 id="page-title" data-i18n="aboutTitle">Learning, interests, and what comes next</h1><p class="page-lead" data-i18n="aboutLead">I pair academic foundations with hands-on coursework and am working toward a first internship in Data Analytics or Junior Machine Learning Engineering.</p></section>
+      <section class="section-block compact-top" aria-label="Profile" data-i18n-aria="profileSectionAria">
+        <div class="profile-grid">
+          <article class="profile-panel" data-reveal><h2 class="eyebrow" data-i18n="achievementsTitle">Achievements</h2><ul class="plain-list"><li data-i18n="achievementSchool">Graduated from secondary school with a gold medal.</li><li data-i18n="achievementCisco">Completed Cisco Networking Academy courses in AI and cybersecurity.</li><li data-i18n="achievementFoundation">Continuing to build a foundation in mathematics, computer science, and academic ML.</li></ul></article>
+          <article class="profile-panel" data-reveal><h2 class="eyebrow" data-i18n="interestsTitle">Interests &amp; Hobbies</h2><ul class="interest-list"><li data-i18n="interestData">Data exploration</li><li data-i18n="interestBaking">Baking</li><li data-i18n="interestPuzzles">Word puzzles</li><li data-i18n="interestEnglish">Independent English study</li></ul></article>
+          <article class="profile-panel goal-panel" data-reveal><h2 class="eyebrow" data-i18n="goalsTitle">Goal</h2><p data-i18n="goalsText">Secure a first internship in Data Analytics or Junior Machine Learning Engineering.</p></article>
+        </div>
+      </section>
+      <section class="contact-section section-block section-block-last" aria-labelledby="contact-title">
+        <div class="contact-intro" data-reveal><p class="eyebrow" data-i18n="contactTitle">Contact</p><h2 id="contact-title" data-i18n="contactTitle">Contact</h2><p data-i18n="contactLead">Fill in the form to prepare an email draft. The site does not store your details or send them to a server.</p>
+          <div class="contact-direct"><a href="mailto:anelkulmuratovaaa@gmail.com">anelkulmuratovaaa@gmail.com</a><a href="https://github.com/kulmuratovva" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/anel-kulmuratova-436899346/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate data-reveal>
+          <div class="form-field"><label for="contact-name" data-i18n="formNameLabel">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" data-i18n-placeholder="formNamePlaceholder" placeholder="Enter your name"><span class="field-error" id="name-error" hidden></span></div>
+          <div class="form-field"><label for="contact-email" data-i18n="formEmailLabel">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" data-i18n-placeholder="formEmailPlaceholder" placeholder="you@example.com"><span class="field-error" id="email-error" hidden></span></div>
+          <div class="form-field"><label for="contact-message" data-i18n="formMessageLabel">Message</label><textarea id="contact-message" name="message" rows="5" required aria-describedby="message-error" data-i18n-placeholder="formMessagePlaceholder" placeholder="Write your message"></textarea><span class="field-error" id="message-error" hidden></span></div>
+          <button class="button button-primary" type="submit" data-i18n="formSubmit">Prepare email draft</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <a class="button button-secondary mailto-result" id="mailto-result" href="mailto:anelkulmuratovaaa@gmail.com" hidden data-i18n="formOpenMail">Open email draft</a>
+          <p class="form-fallback"><span data-i18n="formFallback">If your email app did not open, write to:</span> <a href="mailto:anelkulmuratovaaa@gmail.com">anelkulmuratovaaa@gmail.com</a></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="footer-inner"><div class="footer-identity"><a href="index.html" class="footer-name">Anel Kulmuratova</a><p data-i18n="footerRole">Information Systems · Data Analytics · Machine Learning</p></div><div class="footer-links"><a href="https://github.com/kulmuratovva" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/anel-kulmuratova-436899346/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:anelkulmuratovaaa@gmail.com">anelkulmuratovaaa@gmail.com</a></div><div class="privacy-block"><p class="footer-label" data-i18n="privacyLabel">Privacy statement</p><p data-i18n="privacyText">This static site does not use tracking cookies or collect visitors' personal data.</p></div></div><div class="footer-bottom page-shell"><span>© <span class="current-year">2026</span> Anel Kulmuratova</span><a href="#main-content" data-i18n="backToTop">Back to top ↑</a></div></footer>
+    <script src="content.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+  </body>
+</html>

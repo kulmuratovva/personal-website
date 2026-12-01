@@ -4,28 +4,23 @@
     participant I18n as Localization Module (i18n.js)
     participant Dict as Translation Dictionary (content.js)
 
-    Visitor->>UI: Opens index.html
+    Visitor->>UI: Opens any static page
     UI->>I18n: initLanguage()
     I18n->>Storage: getItem("site_lang")
     alt Stored language exists and is valid
         Storage-->>I18n: "kk" | "ru" | "en"
     else localStorage unavailable or empty
-        Storage-->>I18n: null / SecurityError
-        I18n->>I18n: Fallback to default language ("en")
+        Storage-->>I18n: null / storage error
+        I18n->>I18n: Use default language ("en")
     end
 
-    I18n->>Dict: getTranslations(lang)
-    alt Dictionary and translation key found
-        Dict-->>I18n: Strings for sections, title, ARIA, and form errors
-        I18n-->>UI: Updates DOM nodes and <html lang="...">
-    else Dictionary missing or key undefined
-        Dict-->>I18n: undefined / Error
-        I18n-->>UI: Renders fallback text and non-blocking UI notice
-    end
+    I18n->>Dict: Read local CONTENT[lang]
+    Dict-->>I18n: Page strings, title, labels, placeholders, and ARIA text
+    I18n-->>UI: Updates visible text, <html lang>, <title>, and aria-current
 
     Visitor->>UI: Clicks language button (e.g., "KK")
     UI->>I18n: setLanguage("kk")
-    I18n->>Storage: setItem("site_lang", "kk") (inside try/catch)
-    I18n->>Dict: getTranslations("kk")
+    I18n->>Storage: setItem("site_lang", "kk") (storage errors are safe)
+    I18n->>Dict: Read local CONTENT["kk"]
     Dict-->>I18n: Kazakh strings
-    I18n-->>UI: Re-renders UI without page reload
+    I18n-->>UI: Updates page without reload and dispatches languagechange

@@ -5,33 +5,65 @@ flowchart TB
         MMDFILES["docs/diagrams/*.mmd"]
     end
 
-    subgraph App["Static Web Application (htdocs)"]
-        INDEX["index.html"]
+    subgraph App["Multi-page Static Web Application"]
+        HOME["index.html (Home)"]
+        EDUCATION["education.html"]
+        PROJECTS["projects.html"]
+        CERTIFICATES["certificates.html"]
+        ABOUT["about-contact.html"]
         ERR404["404.html"]
         CSS["styles.css"]
-        APPJS["app.js (Navigation & Form Validation)"]
+        APPJS["app.js (Theme, Navigation, Reveal & Contact Form)"]
         I18N["i18n.js (Language Switcher)"]
         CONTENT["content.js (KK / RU / EN Dictionary)"]
         ICONS["assets/icons.svg"]
+        IMAGES["assets/images/ (optional local images)"]
+        CERTFILES["assets/certificates/ (optional PDFs)"]
     end
 
     subgraph Runtime["Browser Runtime"]
         DOM["DOM Renderer"]
-        STORAGE["localStorage"]
-        MAILTO["Mailto Client Handler"]
+        STORAGE["localStorage (language & theme)"]
+        THEME["prefers-color-scheme"]
+        OBSERVER["IntersectionObserver"]
+        MAILTO["Mailto Client (user initiated)"]
     end
 
     subgraph Hosting["Hosting"]
         SERVER["InfinityFree HTTPS Server"]
     end
 
-    SERVER --> INDEX
+    SERVER --> HOME
+    SERVER --> EDUCATION
+    SERVER --> PROJECTS
+    SERVER --> CERTIFICATES
+    SERVER --> ABOUT
     SERVER --> ERR404
-    INDEX --> CSS
-    INDEX --> APPJS
-    INDEX --> I18N
-    INDEX --> ICONS
+    HOME --> CSS
+    EDUCATION --> CSS
+    PROJECTS --> CSS
+    CERTIFICATES --> CSS
+    ABOUT --> CSS
+    ERR404 --> CSS
+    HOME --> APPJS
+    EDUCATION --> APPJS
+    PROJECTS --> APPJS
+    CERTIFICATES --> APPJS
+    ABOUT --> APPJS
+    ERR404 --> APPJS
+    HOME --> I18N
+    EDUCATION --> I18N
+    PROJECTS --> I18N
+    CERTIFICATES --> I18N
+    ABOUT --> I18N
+    ERR404 --> I18N
     I18N --> CONTENT
     I18N --> STORAGE
     APPJS --> MAILTO
-    DOM -.-> INDEX
+    APPJS --> STORAGE
+    APPJS --> THEME
+    APPJS --> OBSERVER
+    HOME -. optional local images .-> IMAGES
+    PROJECTS -. optional local images .-> IMAGES
+    CERTIFICATES -. optional files .-> CERTFILES
+    DOM -.-> HOME
