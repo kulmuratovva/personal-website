@@ -11,7 +11,7 @@ These instructions apply to AI-assisted implementation, review, and testing thro
 - Keep shared presentation and behavior in `styles.css`, `content.js`, `i18n.js`, and `app.js`. Use inline SVG markup for contact icons rather than runtime-only injection or external SVG `<use>` references.
 - Use semantic HTML5, self-contained CSS, and vanilla JavaScript. Do not add external CDN frameworks, paid or externally requested fonts, or `fetch()` requests for external JSON.
 - Preserve operation both on HTTPS static hosting and through `file://`. Use relative paths for local pages and assets. Local media must have a clear visible fallback if it fails to load.
-- Keep shared controls and behavior consistent across all pages. Update `docs/diagrams/` and `README.md` when architectural or usage changes make their descriptions inaccurate.
+- Keep shared controls and behavior consistent across all pages. Project screenshot galleries show one image at a time with localized previous/next controls and a lightbox; certificate previews open in a full-screen zoomable lightbox while their PDF links remain available. Reloading a secondary page redirects to `index.html`, but ordinary navigation must continue to work. Update `docs/diagrams/` and `README.md` when architectural or usage changes make their descriptions inaccurate.
 
 ## Privacy & Integrity Guardrails
 
@@ -34,10 +34,11 @@ These instructions apply to AI-assisted implementation, review, and testing thro
 
 Before completing a change:
 
-1. Inspect the affected pages and shared code; check every changed relative page, script, stylesheet, image, and certificate path. Confirm media has a safe visible fallback and project galleries display one to three screenshots each.
+1. Inspect the affected pages and shared code; check every changed relative page, script, stylesheet, image, and certificate path. Confirm media has a safe visible fallback and each project carousel contains one to three screenshots with exactly one visible at a time.
 2. Check translation parity and verify that changing KK/RU/EN updates visible strings, `<html lang>`, `<title>`, ARIA labels, and active navigation as applicable. Check theme persistence, system-preference fallback, and the no-storage fallback.
 3. Run the relevant pages from the repository root with `python -m http.server 8000`, then inspect browser console/network errors and interactions at `http://localhost:8000`. Also open the changed pages via `file://` and check for script errors, broken local resources, and usable navigation.
 4. Check a narrow/mobile viewport for overflow, readable layouts, and mobile navigation behavior.
 5. If the contact form or its shared scripts changed, test empty fields, malformed email, localized validation messages, and a valid submission's `mailto:` link. Confirm no request submits form data to a server.
-6. Confirm all four project cards and their local screenshot paths, captioned lightbox interactions, certificate image previews beside unchanged PDF links, and accessible localized GitHub, LinkedIn, and email icon links on every page.
-7. Run available syntax, whitespace, and targeted checks relevant to the change. Report checks that could not be run; do not claim unverified results.
+6. Confirm all four project cards and their local screenshot paths, carousel arrows, captioned screenshot lightbox, certificate preview zoom/close/Escape behavior beside unchanged PDF links, and accessible localized GitHub, LinkedIn, and email icon links on every page.
+7. Verify that ordinary navigation to secondary pages works and reloading a secondary page returns to `index.html` without a redirect loop.
+8. Run available syntax, whitespace, and targeted checks relevant to the change. Report checks that could not be run; do not claim unverified results.

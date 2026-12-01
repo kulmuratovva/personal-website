@@ -9,6 +9,14 @@
     about: "pageAboutTitle",
     "404": "page404Title"
   };
+  const descriptionKeys = {
+    home: "metaHomeDescription",
+    education: "metaEducationDescription",
+    projects: "metaProjectsDescription",
+    certificates: "metaCertificatesDescription",
+    about: "metaAboutDescription",
+    "404": "meta404Description"
+  };
 
   function getSavedLanguage() {
     try {
@@ -32,6 +40,16 @@
 
     const dictionary = CONTENT[language];
     document.documentElement.lang = language;
+
+    document.querySelectorAll(".brand-name, .footer-name").forEach((element) => {
+      element.textContent = dictionary.personName;
+    });
+
+    const copyrightYear = document.querySelector(".footer-bottom .current-year");
+    if (copyrightYear && copyrightYear.nextSibling &&
+      copyrightYear.nextSibling.nodeType === Node.TEXT_NODE) {
+      copyrightYear.nextSibling.nodeValue = " " + dictionary.personName;
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = dictionary[element.dataset.i18n];
@@ -65,6 +83,17 @@
     const page = document.body.dataset.page;
     const pageTitleKey = titleKeys[page];
     if (pageTitleKey && dictionary[pageTitleKey]) document.title = dictionary[pageTitleKey];
+
+    const descriptionKey = descriptionKeys[page];
+    if (descriptionKey && dictionary[descriptionKey]) {
+      let description = document.querySelector('meta[name="description"]');
+      if (!description) {
+        description = document.createElement("meta");
+        description.setAttribute("name", "description");
+        document.head.appendChild(description);
+      }
+      description.setAttribute("content", dictionary[descriptionKey]);
+    }
 
     document.querySelectorAll("[data-page-link]").forEach((link) => {
       if (link.dataset.pageLink === page) link.setAttribute("aria-current", "page");

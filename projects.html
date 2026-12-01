@@ -18,22 +18,30 @@
       <section class="page-intro" aria-labelledby="page-title" data-reveal><p class="eyebrow" data-i18n="pageEyebrowProjects">Selected work</p><h1 id="page-title" data-i18n="projectsTitle">Academic &amp; Team Projects</h1><p class="page-lead" data-i18n="projectsLead">Coursework projects and practical explorations, with roles and scope described accurately.</p></section>
       <section class="project-list section-block section-block-last" aria-label="Project portfolio" data-i18n-aria="projectsTitle">
         <article class="project-feature" data-reveal>
-                  <figure class="project-media">
-          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
-            <div class="project-shot">
-              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
-                <img src="assets/projects-files/minilms/news-public.jpg" alt="" data-i18n-alt="shotMiniNewsAlt" loading="lazy" decoding="async">
-              </button>
-              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
-              <p class="project-shot-caption" data-i18n="shotMiniNewsCaption"></p>
+          <figure class="project-media">
+            <div class="project-carousel" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria" data-project-carousel>
+              <div class="project-shot">
+                <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger"><img src="assets/projects-files/minilms/news-public.jpg" alt="" data-i18n-alt="shotMiniNewsAlt" loading="lazy" decoding="async"></button>
+                <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+                <p class="project-shot-caption" data-i18n="shotMiniNewsCaption"></p>
+              </div>
+              <div class="project-shot" hidden>
+                <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger"><img src="assets/projects-files/minilms/profile-public.jpg" alt="" data-i18n-alt="shotMiniProfileAlt" loading="lazy" decoding="async"></button>
+                <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+                <p class="project-shot-caption" data-i18n="shotMiniProfileCaption"></p>
+              </div>
+              <div class="project-carousel-controls">
+                <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria="carouselPreviousAria" data-i18n-title="carouselPreviousAria" title="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <span class="carousel-position" data-carousel-position aria-live="polite"></span>
+                <button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria="carouselNextAria" data-i18n-title="carouselNextAria" title="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
             </div>
-          </div>
-        </figure>
-          <div class="project-copy"><span class="card-index">01 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectMiniTitle">MiniLMS</h2><p class="project-course" data-i18n="projectMiniCourse">Basics of Information Systems</p><p data-i18n="projectMiniDesc">An academic team MiniLMS web project for the Basics of Information Systems course. Its scope covers course and learning-material management and core instructor and learner workflows.</p><p class="role-note project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectMiniRole">My individual contribution to the team project was coordinating testing, analytics, and integration.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li>Django</li><li>PostgreSQL</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
+          </figure>
+          <div class="project-copy"><span class="card-index">01 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectMiniTitle">MiniLMS</h2><p class="project-course" data-i18n="projectMiniCourse">Basics of Information Systems</p><p data-i18n="projectMiniSummary">An academic MiniLMS team project for course and learning-material management.</p><details class="project-details"><summary data-i18n="projectMoreDetails">Project details</summary><p data-i18n="projectMiniDesc">An academic team MiniLMS web project for the Basics of Information Systems course. Its scope covers course and learning-material management and core instructor and learner workflows.</p><p class="role-note project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectMiniRole">My individual contribution to the team project was coordinating testing, analytics, and integration.</span></p></details><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li>Django</li><li>PostgreSQL</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
         </article>
         <article class="project-feature project-feature-reverse" data-reveal>
-                  <figure class="project-media">
-          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+          <figure class="project-media">
+          <div class="project-carousel" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria" data-project-carousel>
             <div class="project-shot">
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/equalwork/equalwork.jpg" alt="" data-i18n-alt="shotEqualWorkHomeAlt" loading="lazy" decoding="async">
@@ -41,27 +49,30 @@
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotEqualWorkHomeCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/equalwork/game.jpg" alt="" data-i18n-alt="shotEqualWorkGameAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotEqualWorkGameCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/equalwork/budget.jpg" alt="" data-i18n-alt="shotEqualWorkBudgetAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotEqualWorkBudgetCaption"></p>
             </div>
+            <div class="project-carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria="carouselPreviousAria" data-i18n-title="carouselPreviousAria" title="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="carousel-position" data-carousel-position aria-live="polite"></span><button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria="carouselNextAria" data-i18n-title="carouselNextAria" title="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+            </div>
           </div>
         </figure>
-          <div class="project-copy"><span class="card-index">02 / <span data-i18n="tagEthicalDesign">Ethical design</span></span><h2 data-i18n="projectEqualWorkTitle">EqualWork</h2><p class="project-course" data-i18n="projectEqualWorkCourse">Ethical Digital Design</p><p data-i18n="projectEqualWorkDesc">EqualWork is an open-source accessible job-search website concept and an SDG 10 (Reduced Inequalities) DPG Simulator scenario. In Region 6, a small team moves through nine phases from Research to Operation, choosing among four options in each phase.</p><p class="project-detail"><strong data-i18n="projectSimulatorLabel">DPG Simulator scenario</strong><span data-i18n="projectEqualWorkScenario">The scenario includes two-option ethical dilemma events, such as refusing a sponsor's request for medical data, handling unverified accessibility tags, and deciding which data to open. It is implemented through data files in dpg_sim_export/Data; the game code, interface, structure, and logic were left untouched.</span></p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectEqualWorkFeatures">Job seekers can filter vacancies by accessibility needs: step-free entrance, remote interview, flexible hours, text-based interview, and extra time. Before applying, they can see who confirmed each detail, review key skills and work format (office, hybrid, or remote), and use a short application guide with a link to the employer's official page.</span></p><p class="project-detail"><strong data-i18n="projectAudienceLabel">Intended users</strong><span data-i18n="projectEqualWorkAudience">Intended users include job seekers with disabilities, people who need interview adjustments, job seekers in small towns or villages with weak mobile internet, employers, NGOs, and employment centers.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagEthicalDesign">Ethical design</li><li data-i18n="tagAccessibility">Accessibility</li><li>SDG 10</li><li>DPG Simulator</li></ul></div>
+          <div class="project-copy"><span class="card-index">02 / <span data-i18n="tagEthicalDesign">Ethical design</span></span><h2 data-i18n="projectEqualWorkTitle">EqualWork</h2><p class="project-course" data-i18n="projectEqualWorkCourse">Ethical Digital Design</p><p data-i18n="projectEqualWorkSummary">An SDG 10 DPG Simulator scenario and open-source accessible job-search concept.</p><details class="project-details"><summary data-i18n="projectMoreDetails">Project details</summary><p data-i18n="projectEqualWorkDesc">EqualWork is an open-source accessible job-search website concept and an SDG 10 (Reduced Inequalities) DPG Simulator scenario. In Region 6, a small team moves through nine phases from Research to Operation, choosing among four options in each phase.</p><p class="project-detail"><strong data-i18n="projectSimulatorLabel">DPG Simulator scenario</strong><span data-i18n="projectEqualWorkScenario">The scenario includes two-option ethical dilemma events, such as refusing a sponsor's request for medical data, handling unverified accessibility tags, and deciding which data to open. It is implemented through data files in dpg_sim_export/Data; the game code, interface, structure, and logic were left untouched.</span></p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectEqualWorkFeatures">Job seekers can filter vacancies by accessibility needs: step-free entrance, remote interview, flexible hours, text-based interview, and extra time. Before applying, they can see who confirmed each detail, review key skills and work format (office, hybrid, or remote), and use a short application guide with a link to the employer's official page.</span></p><p class="project-detail"><strong data-i18n="projectAudienceLabel">Intended users</strong><span data-i18n="projectEqualWorkAudience">Intended users include job seekers with disabilities, people who need interview adjustments, job seekers in small towns or villages with weak mobile internet, employers, NGOs, and employment centers.</span></p></details><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagEthicalDesign">Ethical design</li><li data-i18n="tagAccessibility">Accessibility</li><li>SDG 10</li><li>DPG Simulator</li></ul></div>
         </article>
         <article class="project-feature" data-reveal>
                   <figure class="project-media">
-          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+          <div class="project-carousel" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria" data-project-carousel>
             <div class="project-shot">
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/smartmed/recommendations.jpg" alt="" data-i18n-alt="shotSmartMedRecommendationsAlt" loading="lazy" decoding="async">
@@ -69,27 +80,30 @@
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotSmartMedRecommendationsCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/smartmed/calendar.jpg" alt="" data-i18n-alt="shotSmartMedCalendarAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotSmartMedCalendarCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
-                <img src="assets/projects-files/smartmed/aapointment.jpg" alt="" data-i18n-alt="shotSmartMedAppointmentAlt" loading="lazy" decoding="async">
+                <img src="assets/projects-files/smartmed/aappointment.jpg" alt="" data-i18n-alt="shotSmartMedAppointmentAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotSmartMedAppointmentCaption"></p>
             </div>
+            <div class="project-carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria="carouselPreviousAria" data-i18n-title="carouselPreviousAria" title="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="carousel-position" data-carousel-position aria-live="polite"></span><button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria="carouselNextAria" data-i18n-title="carouselNextAria" title="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+            </div>
           </div>
         </figure>
-          <div class="project-copy"><span class="card-index">03 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectSmartMedTitle">SmartMed</h2><p class="project-course" data-i18n="projectSmartMedCourse">Web Development</p><p data-i18n="projectSmartMedDesc">An online pharmacy and doctor-consultation platform concept using Angular and Django. The three-person team split architecture roles as follows: Backend Developer — Django/DRF; Frontend Developer #1 — UI/UX; Frontend Developer #2 — Angular services, HTTP, JWT interceptor, and routing. User authentication with JWT is included in the concept.</p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectSmartMedFeatures">The flow includes user authentication, symptom input, and matching symptoms to possible conditions, medicines, and doctors. The medicine catalog shows price, description, and stock count, with a cart item count; card payment is simulated and purchase history is available. Doctor cards show specialization, experience, ratings, and reviews; a calendar shows available days. Other flows include paid appointments, upcoming bookings and addresses, and doctors updating a diagnosis after a session.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagAngular">Angular</li><li data-i18n="tagDjango">Django</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
+          <div class="project-copy"><span class="card-index">03 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectSmartMedTitle">SmartMed</h2><p class="project-course" data-i18n="projectSmartMedCourse">Web Development</p><p data-i18n="projectSmartMedSummary">An Angular + Django online pharmacy and doctor-consultation concept developed by a three-person team.</p><details class="project-details"><summary data-i18n="projectMoreDetails">Project details</summary><p data-i18n="projectSmartMedDesc">The team split architecture roles as follows: Backend Developer — Django/DRF; Frontend Developer #1 — UI/UX; Frontend Developer #2 — Angular services, HTTP, JWT interceptor, and routing. User authentication with JWT is included in the concept.</p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectSmartMedFeatures">The flow includes user authentication, symptom input, and matching symptoms to possible conditions, medicines, and doctors. The medicine catalog shows price, description, and stock count, with a cart item count; card payment is simulated and purchase history is available. Doctor cards show specialization, experience, ratings, and reviews; a calendar shows available days. Other flows include paid appointments, upcoming bookings and addresses, and doctors updating a diagnosis after a session.</span></p></details><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagAngular">Angular</li><li data-i18n="tagDjango">Django</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
         </article>
         <article class="project-feature project-feature-reverse" data-reveal>
                   <figure class="project-media">
-          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+          <div class="project-carousel" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria" data-project-carousel>
             <div class="project-shot">
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/austin/austin.jpg" alt="" data-i18n-alt="shotAustinOverviewAlt" loading="lazy" decoding="async">
@@ -97,23 +111,26 @@
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotAustinOverviewCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/austin/correlation.jpg" alt="" data-i18n-alt="shotAustinCorrelationAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotAustinCorrelationCaption"></p>
             </div>
-            <div class="project-shot">
+            <div class="project-shot" hidden>
               <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
                 <img src="assets/projects-files/austin/results.jpg" alt="" data-i18n-alt="shotAustinResultsAlt" loading="lazy" decoding="async">
               </button>
               <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
               <p class="project-shot-caption" data-i18n="shotAustinResultsCaption"></p>
             </div>
+            <div class="project-carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel-prev data-i18n-aria="carouselPreviousAria" data-i18n-title="carouselPreviousAria" title="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><span class="carousel-position" data-carousel-position aria-live="polite"></span><button class="carousel-arrow" type="button" data-carousel-next data-i18n-aria="carouselNextAria" data-i18n-title="carouselNextAria" title="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+            </div>
           </div>
         </figure>
-          <div class="project-copy"><span class="card-index">04 / <span data-i18n="tagMachineLearning">Machine Learning</span></span><h2 data-i18n="projectAnimalTitle">Animal Adoption Outcome Prediction (Austin Animal Center)</h2><p class="project-course" data-i18n="projectAnimalCourse">Introduction to Machine Learning</p><p data-i18n="projectAnimalDesc">A binary classification project using 78,256 Austin Animal Center records to predict adoption (adopted = 1) versus other outcomes (0).</p><p class="project-detail"><strong data-i18n="projectModelsLabel">Models and evaluation</strong><span data-i18n="projectAnimalModels">Logistic Regression, Decision Tree, and K-Nearest Neighbors (KNN) were compared. The tuned Decision Tree achieved the best F1-score of 0.7976 and a 5-fold cross-validation mean F1-score of 0.7582, compared with the Logistic Regression baseline F1-score of 0.7520.</span></p><p class="project-detail"><strong data-i18n="projectFindingsLabel">Key findings</strong><span data-i18n="projectAnimalFindings">Sterilization (is_sterilized, r = 0.51) was the strongest predictor. Named animals were adopted at roughly 50% versus roughly 23% for unnamed animals (r = 0.26). Younger age (age_in_days) had a slight negative relationship with adoption.</span></p><p class="project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectAnimalRole">As EDA Lead, I created exploratory visualizations, ran correlation heatmap analysis, and guided feature engineering and selection.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagMachineLearning">Machine Learning</li><li data-i18n="tagClassification">Classification</li><li data-i18n="tagEDA">Exploratory Data Analysis</li></ul></div>
+          <div class="project-copy"><span class="card-index">04 / <span data-i18n="tagMachineLearning">Machine Learning</span></span><h2 data-i18n="projectAnimalTitle">Animal Adoption Outcome Prediction (Austin Animal Center)</h2><p class="project-course" data-i18n="projectAnimalCourse">Introduction to Machine Learning</p><p data-i18n="projectAnimalSummary">A 78,256-record binary adoption study; tuned Decision Tree F1-score: 0.7976 (5-fold CV mean: 0.7582).</p><details class="project-details"><summary data-i18n="projectMoreDetails">Project details</summary><p data-i18n="projectAnimalDesc">A binary classification project using 78,256 Austin Animal Center records to predict adoption (adopted = 1) versus other outcomes (0).</p><p class="project-detail"><strong data-i18n="projectModelsLabel">Models and evaluation</strong><span data-i18n="projectAnimalModels">Logistic Regression, Decision Tree, and K-Nearest Neighbors (KNN) were compared. The tuned Decision Tree achieved the best F1-score of 0.7976 and a 5-fold cross-validation mean F1-score of 0.7582, compared with the Logistic Regression baseline F1-score of 0.7520.</span></p><p class="project-detail"><strong data-i18n="projectFindingsLabel">Key findings</strong><span data-i18n="projectAnimalFindings">Sterilization (is_sterilized, r = 0.51) was the strongest predictor. Named animals were adopted at roughly 50% versus roughly 23% for unnamed animals (r = 0.26). Younger age (age_in_days) had a slight negative relationship with adoption.</span></p><p class="project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectAnimalRole">As EDA Lead, I created exploratory visualizations, ran correlation heatmap analysis, and guided feature engineering and selection.</span></p></details><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagMachineLearning">Machine Learning</li><li data-i18n="tagClassification">Classification</li><li data-i18n="tagEDA">Exploratory Data Analysis</li></ul></div>
         </article>
       </section>
       <dialog class="project-lightbox" id="project-lightbox" aria-labelledby="lightbox-caption">

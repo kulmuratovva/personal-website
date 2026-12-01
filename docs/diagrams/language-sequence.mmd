@@ -15,7 +15,7 @@
     end
 
     I18n->>Dict: Read local CONTENT[lang]
-    Dict-->>I18n: Page strings, project descriptions, screenshot captions and alt text, title, placeholders, and accessible names
+    Dict-->>I18n: Page strings, project summaries/details, screenshot captions and alt text, carousel labels, certificate controls, title, placeholders, and accessible names
     I18n-->>UI: Updates visible text, image alt text, <html lang>, <title>, ARIA labels, and aria-current
 
     Visitor->>UI: Clicks language button (e.g., "KK")

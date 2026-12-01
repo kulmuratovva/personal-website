@@ -13,19 +13,22 @@ flowchart TB
         ABOUT["about-contact.html"]
         ERR404["404.html"]
         CSS["styles.css"]
-        APPJS["app.js (Theme, Navigation, Reveal, Image Fallbacks, Lightbox & Form)"]
+        APPJS["app.js (Theme, Navigation, Carousels, Lightboxes, Reload & Form)"]
         I18N["i18n.js (Language Switcher)"]
         CONTENT["content.js (KK / RU / EN text & four project records)"]
         ICONS["assets/icons.svg (MIT icon sprite; page contacts use inline SVG)"]
         IMAGES["assets/images/ (hero portrait & university photo)"]
         PROJECTFILES["assets/projects-files/ (1-3 local screenshots per project)"]
         CERTFILES["assets/certificates/ (PDFs & rendered preview images)"]
+        PROJECTLIGHTBOX["Project screenshot lightbox"]
+        CERTLIGHTBOX["Certificate full-screen zoom lightbox"]
     end
 
     subgraph Runtime["Browser Runtime"]
         DOM["DOM Renderer"]
         STORAGE["localStorage (language & theme)"]
         THEME["prefers-color-scheme"]
+        NAVIGATION["Navigation Timing API"]
         OBSERVER["IntersectionObserver"]
         MAILTO["Mailto Client (user initiated)"]
     end
@@ -63,11 +66,16 @@ flowchart TB
     APPJS --> MAILTO
     APPJS --> STORAGE
     APPJS --> THEME
+    APPJS --> NAVIGATION
     APPJS --> OBSERVER
     HOME -. optional local images .-> IMAGES
     EDUCATION -. optional local photo .-> IMAGES
-    PROJECTS -. localized galleries .-> PROJECTFILES
+    PROJECTS -. localized carousels .-> PROJECTFILES
     PROJECTS --> APPJS
     CERTIFICATES -. local previews & PDFs .-> CERTFILES
+    CERTIFICATES --> CERTLIGHTBOX
+    PROJECTS --> PROJECTLIGHTBOX
+    APPJS --> PROJECTLIGHTBOX
+    APPJS --> CERTLIGHTBOX
     APPJS --> DOM
     DOM -.-> HOME
