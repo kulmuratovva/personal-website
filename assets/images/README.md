@@ -1,15 +1,13 @@
 # Local image assets
 
-`portrait.jpg` is the optimized, browser-compatible image displayed in the home-page
-hero. The original HEIC source is retained as `portrait.heic`. The frame has a
-built-in fallback, so the layout remains intact if the JPEG is unavailable.
+- `portrait.jpg` is the optimized JPEG used as the Home hero background.
+- `uni-photo.jpg` is shown in the Education section.
 
-Optional project artwork may be added here using these paths:
+The `*-interface.svg` files are retained illustrative mockups from an earlier
+iteration and are not used in the current Projects page. The displayed project
+screenshots live under `assets/projects-files/`; inspect and redact personal
+sample data before publishing any additional screenshots.
 
-- `project-ml.jpg`
-- `project-lms.jpg`
-- `project-ux.jpg`
-
-The project pages keep their built-in SVG visuals until matching local files are
-added and enabled with `data-image-ready` on the corresponding image element.
-Only add images you have permission to publish.
+Certificate preview images are generated locally from the corresponding PDFs
+and stored in `assets/certificates/previews/`. All image paths in the site are
+relative, and each image component has a localized fallback.

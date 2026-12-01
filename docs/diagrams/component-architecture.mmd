@@ -13,12 +13,13 @@ flowchart TB
         ABOUT["about-contact.html"]
         ERR404["404.html"]
         CSS["styles.css"]
-        APPJS["app.js (Theme, Navigation, Reveal & Contact Form)"]
+        APPJS["app.js (Theme, Navigation, Reveal, Image Fallbacks, Lightbox & Form)"]
         I18N["i18n.js (Language Switcher)"]
-        CONTENT["content.js (KK / RU / EN Dictionary)"]
-        ICONS["assets/icons.svg"]
-        IMAGES["assets/images/ (optional local images)"]
-        CERTFILES["assets/certificates/ (optional PDFs)"]
+        CONTENT["content.js (KK / RU / EN text & four project records)"]
+        ICONS["assets/icons.svg (MIT icon sprite; page contacts use inline SVG)"]
+        IMAGES["assets/images/ (hero portrait & university photo)"]
+        PROJECTFILES["assets/projects-files/ (1-3 local screenshots per project)"]
+        CERTFILES["assets/certificates/ (PDFs & rendered preview images)"]
     end
 
     subgraph Runtime["Browser Runtime"]
@@ -64,6 +65,9 @@ flowchart TB
     APPJS --> THEME
     APPJS --> OBSERVER
     HOME -. optional local images .-> IMAGES
-    PROJECTS -. optional local images .-> IMAGES
-    CERTIFICATES -. optional files .-> CERTFILES
+    EDUCATION -. optional local photo .-> IMAGES
+    PROJECTS -. localized galleries .-> PROJECTFILES
+    PROJECTS --> APPJS
+    CERTIFICATES -. local previews & PDFs .-> CERTFILES
+    APPJS --> DOM
     DOM -.-> HOME

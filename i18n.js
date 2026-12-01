@@ -43,6 +43,11 @@
       if (value !== undefined) element.setAttribute("aria-label", value);
     });
 
+    document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+      const value = dictionary[element.dataset.i18nTitle];
+      if (value !== undefined) element.setAttribute("title", value);
+    });
+
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
       const value = dictionary[element.dataset.i18nPlaceholder];
       if (value !== undefined) element.setAttribute("placeholder", value);

@@ -4,7 +4,6 @@
   const root = document.documentElement;
   const themeToggle = document.querySelector(".theme-toggle");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const themeLabel = themeToggle ? themeToggle.querySelector("[data-i18n]") : null;
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector(".primary-nav");
 
@@ -36,12 +35,41 @@
     const isDark = theme === "dark";
     const language = document.documentElement.lang;
     const dictionary = typeof CONTENT !== "undefined" ? CONTENT[language] : null;
+    const themeIcons = themeToggle.querySelectorAll(".theme-icon");
+    const themeIcon = themeIcons.length ? themeIcons[0] : null;
+
+    themeIcons.forEach((icon, index) => {
+      if (index > 0) icon.remove();
+    });
+    const themeLabel = themeToggle.querySelector("[data-i18n]");
+    if (themeLabel) themeLabel.remove();
+
+    if (themeIcon) {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      themeIcon.replaceChildren();
+      if (isDark) {
+        const sun = document.createElementNS(svgNamespace, "circle");
+        sun.setAttribute("cx", "12");
+        sun.setAttribute("cy", "12");
+        sun.setAttribute("r", "3.25");
+        themeIcon.appendChild(sun);
+        const rays = document.createElementNS(svgNamespace, "path");
+        rays.setAttribute("d", "M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42");
+        themeIcon.appendChild(rays);
+      } else {
+        const moon = document.createElementNS(svgNamespace, "path");
+        moon.setAttribute("d", "M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z");
+        themeIcon.appendChild(moon);
+      }
+    }
 
     themeToggle.setAttribute("aria-pressed", String(isDark));
     if (dictionary) {
       const labelKey = isDark ? "themeToggleToLightAria" : "themeToggleAria";
-      if (dictionary[labelKey]) themeToggle.setAttribute("aria-label", dictionary[labelKey]);
-      if (themeLabel) themeLabel.textContent = isDark ? dictionary.themeDark : dictionary.themeLight;
+      if (dictionary[labelKey]) {
+        themeToggle.setAttribute("aria-label", dictionary[labelKey]);
+        themeToggle.setAttribute("title", dictionary[labelKey]);
+      }
     }
   }
 
@@ -130,19 +158,118 @@
   }
 
   function initLocalImages() {
-    document.querySelectorAll("[data-local-image]").forEach((image) => {
-      const source = image.dataset.localImage;
-      if (!source || !image.hasAttribute("data-image-ready")) return;
+    document.querySelectorAll("[data-local-image], .project-shot img").forEach((image) => {
+      const source = image.dataset.localImage || image.getAttribute("src");
+      if (!source) return;
+      const frame = image.closest(".home-hero, .portrait-frame, .topic-visual, .education-photo-frame, .certificate-preview, .project-shot");
+      let resolved = false;
 
-      image.addEventListener("load", () => {
+      function imageLoaded() {
+        if (resolved) return;
+        resolved = true;
         image.classList.add("is-loaded");
-        const frame = image.closest(".portrait-frame, .topic-visual");
-        if (frame) frame.classList.add("has-local-image");
-      }, { once: true });
-      image.addEventListener("error", () => {
+        if (frame) {
+          frame.classList.add("has-local-image");
+          frame.classList.remove("is-missing");
+        }
+        const topic = image.closest(".topic-visual");
+        const previewLink = topic && topic.querySelector("[data-preview-link]");
+        if (previewLink) previewLink.href = source;
+      }
+
+      function imageMissing() {
+        if (resolved) return;
+        resolved = true;
         image.classList.remove("is-loaded");
-      }, { once: true });
-      image.src = source;
+        if (frame) {
+          frame.classList.remove("has-local-image");
+          frame.classList.add("is-missing");
+        }
+      }
+
+      image.addEventListener("load", imageLoaded, { once: true });
+      image.addEventListener("error", imageMissing, { once: true });
+      if (image.getAttribute("src") !== source) image.src = source;
+      if (image.complete) {
+        if (image.naturalWidth > 0) imageLoaded();
+        else imageMissing();
+      }
+    });
+  }
+
+  function initProjectLightbox() {
+    const dialog = document.getElementById("project-lightbox");
+    if (!dialog) return;
+
+    const preview = dialog.querySelector("#lightbox-image");
+    const caption = dialog.querySelector("#lightbox-caption");
+    const fallback = dialog.querySelector("#lightbox-fallback");
+    const closeButton = dialog.querySelector("[data-lightbox-close]");
+    let activeTrigger = null;
+
+    preview.addEventListener("load", () => {
+      preview.hidden = false;
+      fallback.hidden = true;
+    });
+    preview.addEventListener("error", () => {
+      preview.hidden = true;
+      fallback.hidden = false;
+    });
+
+    function currentCaption() {
+      const text = activeTrigger && activeTrigger.closest(".project-shot") &&
+        activeTrigger.closest(".project-shot").querySelector(".project-shot-caption");
+      return text ? text.textContent : "";
+    }
+
+    function closeLightbox() {
+      if (typeof dialog.close === "function" && dialog.open) dialog.close();
+      else dialog.removeAttribute("open");
+      if (activeTrigger) activeTrigger.focus();
+    }
+
+    document.querySelectorAll("[data-lightbox-trigger]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const image = trigger.querySelector("img");
+        if (!image) return;
+
+        activeTrigger = trigger;
+        preview.hidden = false;
+        fallback.hidden = true;
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt;
+        caption.textContent = currentCaption();
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else {
+          dialog.setAttribute("open", "");
+          dialog.setAttribute("aria-modal", "true");
+          closeButton.focus();
+        }
+      });
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !dialog.open) return;
+      event.preventDefault();
+      closeLightbox();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closeLightbox();
+    });
+    dialog.addEventListener("close", () => {
+      preview.removeAttribute("src");
+      preview.alt = "";
+      preview.hidden = false;
+      fallback.hidden = true;
+      if (activeTrigger) activeTrigger.focus();
+      activeTrigger = null;
+    });
+    document.addEventListener("languagechange", () => {
+      if (!activeTrigger) return;
+      const image = activeTrigger.querySelector("img");
+      caption.textContent = currentCaption();
+      if (image) preview.alt = image.alt;
     });
   }
 
@@ -238,6 +365,7 @@
   initNavigation();
   initScrollReveal();
   initLocalImages();
+  initProjectLightbox();
   initContactForm();
   initFooterYear();
 })();

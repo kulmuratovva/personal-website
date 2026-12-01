@@ -12,35 +12,122 @@
       <a class="brand" href="index.html" data-i18n-aria="brandAria"><span class="brand-mark" aria-hidden="true">AK</span><span class="brand-name">Anel Kulmuratova</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n-aria="menuAria"><span class="menu-icon" aria-hidden="true"></span><span data-i18n="menuLabel">Menu</span></button>
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-i18n-aria="navAria"><a href="index.html" data-page-link="home" data-i18n="navHome">Home</a><a href="education.html" data-page-link="education" data-i18n="navEducation">Education</a><a href="projects.html" data-page-link="projects" data-i18n="navProjects">Projects</a><a href="certificates.html" data-page-link="certificates" data-i18n="navCertificates">Certificates</a><a href="about-contact.html" data-page-link="about" data-i18n="navAbout">About &amp; Contact</a></nav>
-      <div class="header-controls"><div class="language-switcher" role="group" aria-label="Choose site language" data-i18n-aria="languageAria"><button type="button" data-lang="kk" aria-pressed="false">KK</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div><button class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="themeToggleAria"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg><span data-i18n="themeLight">Day</span></button></div>
+      <div class="header-controls"><div class="language-switcher" role="group" aria-label="Choose site language" data-i18n-aria="languageAria"><button type="button" data-lang="kk" aria-pressed="false">KK</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div><button class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="themeToggleAria" data-i18n-title="themeToggleAria"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div>
     </div></header>
     <main id="main-content" class="page-shell">
       <section class="page-intro" aria-labelledby="page-title" data-reveal><p class="eyebrow" data-i18n="pageEyebrowProjects">Selected work</p><h1 id="page-title" data-i18n="projectsTitle">Academic &amp; Team Projects</h1><p class="page-lead" data-i18n="projectsLead">Coursework projects and practical explorations, with roles and scope described accurately.</p></section>
       <section class="project-list section-block section-block-last" aria-label="Project portfolio" data-i18n-aria="projectsTitle">
         <article class="project-feature" data-reveal>
-          <div class="topic-visual visual-data">
-            <div class="visual-fallback" aria-hidden="true"><svg viewBox="0 0 320 210"><path d="M38 176h244M56 157l47-43 42 21 55-69 63 29" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="103" cy="114" r="7"/><circle cx="145" cy="135" r="7"/><circle cx="200" cy="66" r="7"/><circle cx="263" cy="95" r="7"/><path d="M57 51h42v22H57zm58-20h41v22h-41zm57 47h40v22h-40z" opacity=".35"/></svg></div>
-            <img class="local-image topic-image" data-local-image="assets/images/project-ml.jpg" alt="" data-i18n-alt="topicVisualLabel">
+                  <figure class="project-media">
+          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/minilms/news-public.jpg" alt="" data-i18n-alt="shotMiniNewsAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotMiniNewsCaption"></p>
+            </div>
           </div>
-          <div class="project-copy"><span class="card-index">01 / Academic</span><h2 data-i18n="projectMLTitle">Academic ML &amp; Tabular Data Analysis</h2><p data-i18n="projectMLDesc">Academic work with Python and pandas, covering tabular data preparation, exploratory analysis, and introductory machine learning workflows.</p><p class="role-note" data-i18n="projectMLRole">Focus: data preparation, exploration, and academic analysis.</p><ul class="tag-list" aria-label="Topics" data-i18n-aria="topicsAria"><li>Python</li><li>pandas</li><li data-i18n="tagML">Machine Learning</li><li data-i18n="tagData">Data Analytics</li></ul></div>
+        </figure>
+          <div class="project-copy"><span class="card-index">01 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectMiniTitle">MiniLMS</h2><p class="project-course" data-i18n="projectMiniCourse">Basics of Information Systems</p><p data-i18n="projectMiniDesc">An academic team MiniLMS web project for the Basics of Information Systems course. Its scope covers course and learning-material management and core instructor and learner workflows.</p><p class="role-note project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectMiniRole">My individual contribution to the team project was coordinating testing, analytics, and integration.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li>Django</li><li>PostgreSQL</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
         </article>
         <article class="project-feature project-feature-reverse" data-reveal>
-          <div class="topic-visual visual-systems">
-            <div class="visual-fallback" aria-hidden="true"><svg viewBox="0 0 320 210"><rect x="61" y="37" width="198" height="136" rx="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M61 68h198M90 95h52m-52 23h89m-89 23h70m49-47h24v47h-24z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="76" cy="53" r="3"/><circle cx="88" cy="53" r="3"/><circle cx="100" cy="53" r="3"/></svg></div>
-            <img class="local-image topic-image" data-local-image="assets/images/project-lms.jpg" alt="" data-i18n-alt="topicVisualLabel">
+                  <figure class="project-media">
+          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/equalwork/equalwork.jpg" alt="" data-i18n-alt="shotEqualWorkHomeAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotEqualWorkHomeCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/equalwork/game.jpg" alt="" data-i18n-alt="shotEqualWorkGameAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotEqualWorkGameCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/equalwork/budget.jpg" alt="" data-i18n-alt="shotEqualWorkBudgetAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotEqualWorkBudgetCaption"></p>
+            </div>
           </div>
-          <div class="project-copy"><span class="card-index">02 / Team coursework</span><h2 data-i18n="projectLmsTitle">Mini-LMS Team Project</h2><p data-i18n="projectLmsDesc">A KBTU coursework project built with Django and PostgreSQL, bringing together features for a small learning platform.</p><p class="role-note" data-i18n="projectLmsRole">Role: lead for testing, analytics, and integration coordination.</p><ul class="tag-list" aria-label="Topics" data-i18n-aria="topicsAria"><li>Django</li><li>PostgreSQL</li><li data-i18n="tagTesting">Testing</li><li data-i18n="tagAnalytics">Analytics</li><li data-i18n="tagIntegration">Integration</li></ul></div>
+        </figure>
+          <div class="project-copy"><span class="card-index">02 / <span data-i18n="tagEthicalDesign">Ethical design</span></span><h2 data-i18n="projectEqualWorkTitle">EqualWork</h2><p class="project-course" data-i18n="projectEqualWorkCourse">Ethical Digital Design</p><p data-i18n="projectEqualWorkDesc">EqualWork is an open-source accessible job-search website concept and an SDG 10 (Reduced Inequalities) DPG Simulator scenario. In Region 6, a small team moves through nine phases from Research to Operation, choosing among four options in each phase.</p><p class="project-detail"><strong data-i18n="projectSimulatorLabel">DPG Simulator scenario</strong><span data-i18n="projectEqualWorkScenario">The scenario includes two-option ethical dilemma events, such as refusing a sponsor's request for medical data, handling unverified accessibility tags, and deciding which data to open. It is implemented through data files in dpg_sim_export/Data; the game code, interface, structure, and logic were left untouched.</span></p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectEqualWorkFeatures">Job seekers can filter vacancies by accessibility needs: step-free entrance, remote interview, flexible hours, text-based interview, and extra time. Before applying, they can see who confirmed each detail, review key skills and work format (office, hybrid, or remote), and use a short application guide with a link to the employer's official page.</span></p><p class="project-detail"><strong data-i18n="projectAudienceLabel">Intended users</strong><span data-i18n="projectEqualWorkAudience">Intended users include job seekers with disabilities, people who need interview adjustments, job seekers in small towns or villages with weak mobile internet, employers, NGOs, and employment centers.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagEthicalDesign">Ethical design</li><li data-i18n="tagAccessibility">Accessibility</li><li>SDG 10</li><li>DPG Simulator</li></ul></div>
         </article>
         <article class="project-feature" data-reveal>
-          <div class="topic-visual visual-design">
-            <div class="visual-fallback" aria-hidden="true"><svg viewBox="0 0 320 210"><rect x="55" y="37" width="210" height="138" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="73" y="56" width="76" height="99" rx="4" fill="currentColor" opacity=".15"/><path d="M166 64h78m-78 20h58m-58 38h78m-78 20h48" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="111" cy="105" r="18" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
-            <img class="local-image topic-image" data-local-image="assets/images/project-ux.jpg" alt="" data-i18n-alt="topicVisualLabel">
+                  <figure class="project-media">
+          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/smartmed/recommendations.jpg" alt="" data-i18n-alt="shotSmartMedRecommendationsAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotSmartMedRecommendationsCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/smartmed/calendar.jpg" alt="" data-i18n-alt="shotSmartMedCalendarAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotSmartMedCalendarCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/smartmed/aapointment.jpg" alt="" data-i18n-alt="shotSmartMedAppointmentAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotSmartMedAppointmentCaption"></p>
+            </div>
           </div>
-          <div class="project-copy"><span class="card-index">03 / Interface study</span><h2 data-i18n="projectUXTitle">Digital Interface &amp; UX Audits</h2><p data-i18n="projectUXDesc">Structured reviews of digital interfaces with attention to usability, accessibility, information hierarchy, and practical improvements.</p><p class="role-note" data-i18n="projectUXRole">Focus: evaluating user experience and making clear recommendations.</p><ul class="tag-list" aria-label="Topics" data-i18n-aria="topicsAria"><li data-i18n="tagUX">UX</li><li data-i18n="tagAudit">Interface Audits</li><li data-i18n="tagA11y">Accessibility</li></ul></div>
+        </figure>
+          <div class="project-copy"><span class="card-index">03 / <span data-i18n="tagTeamCoursework">Team coursework</span></span><h2 data-i18n="projectSmartMedTitle">SmartMed</h2><p class="project-course" data-i18n="projectSmartMedCourse">Web Development</p><p data-i18n="projectSmartMedDesc">An online pharmacy and doctor-consultation platform concept using Angular and Django. The three-person team split architecture roles as follows: Backend Developer — Django/DRF; Frontend Developer #1 — UI/UX; Frontend Developer #2 — Angular services, HTTP, JWT interceptor, and routing. User authentication with JWT is included in the concept.</p><p class="project-detail"><strong data-i18n="projectDetailsLabel">Project details</strong><span data-i18n="projectSmartMedFeatures">The flow includes user authentication, symptom input, and matching symptoms to possible conditions, medicines, and doctors. The medicine catalog shows price, description, and stock count, with a cart item count; card payment is simulated and purchase history is available. Doctor cards show specialization, experience, ratings, and reviews; a calendar shows available days. Other flows include paid appointments, upcoming bookings and addresses, and doctors updating a diagnosis after a session.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagAngular">Angular</li><li data-i18n="tagDjango">Django</li><li data-i18n="tagTeamCoursework">Team coursework</li></ul></div>
+        </article>
+        <article class="project-feature project-feature-reverse" data-reveal>
+                  <figure class="project-media">
+          <div class="project-gallery" role="group" aria-label="Project interface screenshots" data-i18n-aria="projectGalleryAria">
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/austin/austin.jpg" alt="" data-i18n-alt="shotAustinOverviewAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotAustinOverviewCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/austin/correlation.jpg" alt="" data-i18n-alt="shotAustinCorrelationAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotAustinCorrelationCaption"></p>
+            </div>
+            <div class="project-shot">
+              <button class="project-shot-button" type="button" data-lightbox-trigger data-i18n-aria="projectScreenshotOpenAria" data-i18n-title="projectScreenshotOpenAria" title="Open screenshot larger">
+                <img src="assets/projects-files/austin/results.jpg" alt="" data-i18n-alt="shotAustinResultsAlt" loading="lazy" decoding="async">
+              </button>
+              <p class="project-shot-fallback" data-i18n="projectScreenshotFallback">This screenshot is unavailable.</p>
+              <p class="project-shot-caption" data-i18n="shotAustinResultsCaption"></p>
+            </div>
+          </div>
+        </figure>
+          <div class="project-copy"><span class="card-index">04 / <span data-i18n="tagMachineLearning">Machine Learning</span></span><h2 data-i18n="projectAnimalTitle">Animal Adoption Outcome Prediction (Austin Animal Center)</h2><p class="project-course" data-i18n="projectAnimalCourse">Introduction to Machine Learning</p><p data-i18n="projectAnimalDesc">A binary classification project using 78,256 Austin Animal Center records to predict adoption (adopted = 1) versus other outcomes (0).</p><p class="project-detail"><strong data-i18n="projectModelsLabel">Models and evaluation</strong><span data-i18n="projectAnimalModels">Logistic Regression, Decision Tree, and K-Nearest Neighbors (KNN) were compared. The tuned Decision Tree achieved the best F1-score of 0.7976 and a 5-fold cross-validation mean F1-score of 0.7582, compared with the Logistic Regression baseline F1-score of 0.7520.</span></p><p class="project-detail"><strong data-i18n="projectFindingsLabel">Key findings</strong><span data-i18n="projectAnimalFindings">Sterilization (is_sterilized, r = 0.51) was the strongest predictor. Named animals were adopted at roughly 50% versus roughly 23% for unnamed animals (r = 0.26). Younger age (age_in_days) had a slight negative relationship with adoption.</span></p><p class="project-detail"><strong data-i18n="projectRoleLabel">Individual contribution</strong><span data-i18n="projectAnimalRole">As EDA Lead, I created exploratory visualizations, ran correlation heatmap analysis, and guided feature engineering and selection.</span></p><ul class="tag-list" aria-label="Project topics and technologies" data-i18n-aria="projectTagsAria"><li data-i18n="tagMachineLearning">Machine Learning</li><li data-i18n="tagClassification">Classification</li><li data-i18n="tagEDA">Exploratory Data Analysis</li></ul></div>
         </article>
       </section>
+      <dialog class="project-lightbox" id="project-lightbox" aria-labelledby="lightbox-caption">
+        <div class="lightbox-content">
+          <button class="lightbox-close" type="button" data-lightbox-close data-i18n-aria="lightboxCloseAria" data-i18n-title="lightboxCloseAria" title="Close image preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+          <img class="lightbox-image" id="lightbox-image" alt="">
+          <p class="lightbox-fallback" id="lightbox-fallback" data-i18n="projectScreenshotFallback" hidden>This screenshot is unavailable.</p>
+          <p class="lightbox-caption" id="lightbox-caption" data-i18n="lightboxDefaultCaption">Screenshot preview</p>
+        </div>
+      </dialog>
     </main>
-    <footer class="site-footer"><div class="footer-inner"><div class="footer-identity"><a href="index.html" class="footer-name">Anel Kulmuratova</a><p data-i18n="footerRole">Information Systems · Data Analytics · Machine Learning</p></div><div class="footer-links"><a href="https://github.com/kulmuratovva" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/anel-kulmuratova-436899346/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:anelkulmuratovaaa@gmail.com">anelkulmuratovaaa@gmail.com</a></div><div class="privacy-block"><p class="footer-label" data-i18n="privacyLabel">Privacy statement</p><p data-i18n="privacyText">This static site does not use tracking cookies or collect visitors' personal data.</p></div></div><div class="footer-bottom page-shell"><span>© <span class="current-year">2026</span> Anel Kulmuratova</span><a href="#main-content" data-i18n="backToTop">Back to top ↑</a></div></footer>
+    <footer class="site-footer"><div class="footer-inner"><div class="footer-identity"><a href="index.html" class="footer-name">Anel Kulmuratova</a><p data-i18n="footerRole">Information Systems · Data Analytics · Machine Learning</p></div><div class="footer-links"><div class="social-icon-links"><a class="social-icon-link" href="https://github.com/kulmuratovva" target="_blank" rel="noopener noreferrer" data-i18n-aria="githubAria" data-i18n-title="githubAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .71 2.63.5 3.27.38.1-.73.39-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.75 10.75 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"></path></svg></a><a class="social-icon-link" href="https://www.linkedin.com/in/anel-kulmuratova-436899346/" target="_blank" rel="noopener noreferrer" data-i18n-aria="linkedinAria" data-i18n-title="linkedinAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.7H4.98V9.2h2.95v9.5ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.25 10.8h-2.94v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7H9.5V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.56 1.95 3.56 4.49v5.23Z"></path></svg></a><a class="social-icon-link" href="mailto:anelkulmuratovaaa@gmail.com" data-i18n-aria="emailAria" data-i18n-title="emailAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div><div class="privacy-block"><p class="footer-label" data-i18n="privacyLabel">Privacy statement</p><p data-i18n="privacyText">This static site does not use tracking cookies or collect visitors' personal data.</p></div></div><div class="footer-bottom page-shell"><span>© <span class="current-year">2026</span> Anel Kulmuratova</span><a href="#main-content" data-i18n="backToTop">Back to top ↑</a></div></footer>
     <script src="content.js"></script><script src="i18n.js"></script><script src="app.js"></script>
   </body>
 </html>

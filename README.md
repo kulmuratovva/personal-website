@@ -12,29 +12,31 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
 
 ```text
 .
+├── .gitignore                  # Excludes unselected source screenshots with sample personal details
 ├── index.html                 # Home and portfolio overview
 ├── education.html             # Education, languages, and selected courses
-├── projects.html              # Academic and team projects
-├── certificates.html          # Cisco course list and local PDF links
-├── about-contact.html         # Achievements, interests, goals, and contact form
+├── projects.html              # Four academic projects and local interface screenshots
+├── certificates.html          # Cisco course previews and local PDF links
+├── about-contact.html         # Interests, goals, and contact form
 ├── 404.html                   # Trilingual not-found page
 ├── styles.css                 # Shared responsive styles and day/night themes
 ├── content.js                 # Local KK/RU/EN translation dictionaries
 ├── i18n.js                    # Applies translations and stores language choice
-├── app.js                     # Shared theme, navigation, reveal, and form behavior
+├── app.js                     # Shared theme, navigation, image fallbacks, lightbox, and form behavior
 ├── assets/
 │   ├── icons.svg              # Custom SVG icon sprite with MIT notice
-│   ├── images/                # Home portrait and instructions for project images
-│   └── certificates/         # Linked certificate PDFs and usage notes
+│   ├── images/                # Home portrait and university campus photo
+│   ├── projects-files/        # Local MiniLMS, EqualWork, SmartMed, and Austin screenshots
+│   └── certificates/          # Certificate PDFs and rendered image previews
 └── docs/
     └── diagrams/
         ├── component-architecture.mmd
         └── language-sequence.mmd
 ```
 
-Each HTML page loads the same local `styles.css`, `content.js`, `i18n.js`, and `app.js`. `content.js` provides all translations as a JavaScript object. `i18n.js` updates visible strings, the document language and title, translated attributes, and the active navigation item. `app.js` handles the theme, mobile navigation, optional local images, scroll reveals, and client-side contact form. No page makes external JSON requests.
+Each HTML page loads the same local `styles.css`, `content.js`, `i18n.js`, and `app.js`. `content.js` provides all translations as a JavaScript object. `i18n.js` updates visible strings, the document language and title, translated attributes, and the active navigation item. `app.js` handles the theme, mobile navigation, local image fallbacks, the project screenshot lightbox, scroll reveals, and client-side contact form. Contact icons are inline SVGs in the page markup. No page makes external JSON requests.
 
-The home portrait and five certificate PDFs are local assets linked by relative paths. Project illustrations remain optional and use built-in SVG visuals until matching images are added and enabled as described in `assets/images/README.md`.
+The Projects page presents MiniLMS, EqualWork, SmartMed, and Animal Adoption Outcome Prediction, with one to three local interface screenshots per project. Clicking a screenshot opens a captioned lightbox. The MiniLMS news preview has sample account details obscured for privacy. The portrait fills the Home hero background, and a local campus photo appears in Education. Each of the five Cisco certificates has a rendered local image preview alongside its existing PDF link. GitHub, LinkedIn, and email contacts are inline accessible icon links with translated names.
 
 ## Local Preview & Deployment
 
@@ -46,14 +48,14 @@ python -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000) and navigate between the HTML pages. Alternatively, open `index.html` directly using a browser's `file://` URL. Language and theme storage is guarded; if browser storage is unavailable in that context, those controls still work for the current page.
 
-For static hosting such as InfinityFree, upload the site files and `assets/` directory to the hosting document root (for example, `htdocs`). Keep the HTML pages and shared files together so their relative links resolve. Configure the host to use `404.html` as its not-found page if the hosting control panel supports custom error pages.
+For static hosting such as InfinityFree, upload the site files and the assets referenced by those pages to the hosting document root (for example, `htdocs`). Do not bulk-copy unselected source screenshots from `assets/projects-files/`; `.gitignore` excludes these files because they may contain sample personal details. Keep the HTML pages and shared files together so their relative links resolve. Configure the host to use `404.html` as its not-found page if the hosting control panel supports custom error pages.
 
 ## Requirements & Quality Baseline
 
-- **FR-01–FR-09:** Trilingual page content and shared navigation; language and theme controls; education, languages, courses, projects, certificates, achievements/interests/goals; contact links and validated mailto form; and a privacy statement.
+- **FR-01–FR-09:** Trilingual page content and shared navigation; language and theme controls; education, languages, courses, projects, certificates, interests/goals; contact links and validated mailto form; and a privacy statement.
 - **NFR-01–NFR-06:** Static, dependency-light architecture; responsive layouts; local-file and static-host compatibility; graceful handling when storage, optional media, or reveal support is unavailable; and clear, maintainable shared scripts and styles.
 - **Accessibility:** Semantic landmarks, keyboard-visible focus, labeled controls, active-page and pressed/expanded states, reduced-motion support, and a WCAG AA contrast target for text and controls.
-- **Privacy:** Do not add student identifiers, birth dates, phone numbers, home addresses, grades/GPA, or teammates' names. The site has no tracking cookies or server-side form collection. Language and theme preferences may be stored locally in the visitor's browser.
+- **Privacy:** Do not add student identifiers, birth dates, phone numbers, home addresses, grades/GPA, or teammates' names. Check screenshot contents before publishing; redact or omit personal sample data. The site has no tracking cookies or server-side form collection. Language and theme preferences may be stored locally in the visitor's browser.
 
 ## License
 
