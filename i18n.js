@@ -41,7 +41,7 @@
     const dictionary = CONTENT[language];
     document.documentElement.lang = language;
 
-    document.querySelectorAll(".brand-name, .footer-name").forEach((element) => {
+    document.querySelectorAll(".footer-name").forEach((element) => {
       element.textContent = dictionary.personName;
     });
 

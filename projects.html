@@ -3,16 +3,15 @@
   <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Academic and team projects by Anel Kulmuratova.">
-    <meta name="theme-color" content="#f8fafc">
+    <meta name="theme-color" content="#f7faf8">
     <title>Projects | Anel Kulmuratova</title><link rel="stylesheet" href="styles.css">
   </head>
   <body data-page="projects">
     <a class="skip-link" href="#main-content" data-i18n="skipToContent">Skip to main content</a>
     <header class="site-header"><div class="header-inner">
-      <a class="brand" href="index.html" data-i18n-aria="brandAria"><span class="brand-mark" aria-hidden="true">AK</span><span class="brand-name">Anel Kulmuratova</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-i18n-aria="menuAria"><span class="menu-icon" aria-hidden="true"></span><span data-i18n="menuLabel">Menu</span></button>
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation" data-i18n-aria="navAria"><a href="index.html" data-page-link="home" data-i18n="navHome">Home</a><a href="education.html" data-page-link="education" data-i18n="navEducation">Education</a><a href="projects.html" data-page-link="projects" data-i18n="navProjects">Projects</a><a href="certificates.html" data-page-link="certificates" data-i18n="navCertificates">Certificates</a><a href="about-contact.html" data-page-link="about" data-i18n="navAbout">About &amp; Contact</a></nav>
-      <div class="header-controls"><div class="language-switcher" role="group" aria-label="Choose site language" data-i18n-aria="languageAria"><button type="button" data-lang="kk" aria-pressed="false">KK</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div><button class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="themeToggleAria" data-i18n-title="themeToggleAria"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div>
+      <div class="header-controls"><div class="language-switcher" role="group" aria-label="Choose site language" data-i18n-aria="languageAria"><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="false">РУС</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div><button class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="themeToggleAria" data-i18n-title="themeToggleAria"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg></button></div>
     </div></header>
     <main id="main-content" class="page-shell">
       <section class="page-intro" aria-labelledby="page-title" data-reveal><p class="eyebrow" data-i18n="pageEyebrowProjects">Selected work</p><h1 id="page-title" data-i18n="projectsTitle">Academic &amp; Team Projects</h1><p class="page-lead" data-i18n="projectsLead">Coursework projects and practical explorations, with roles and scope described accurately.</p></section>
@@ -138,7 +137,14 @@
           <button class="lightbox-close" type="button" data-lightbox-close data-i18n-aria="lightboxCloseAria" data-i18n-title="lightboxCloseAria" title="Close image preview">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
           </button>
+          <button class="lightbox-step lightbox-prev" type="button" data-lightbox-prev data-i18n-aria="lightboxPreviousAria" data-i18n-title="lightboxPreviousAria" title="Previous image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
           <img class="lightbox-image" id="lightbox-image" alt="">
+          <button class="lightbox-step lightbox-next" type="button" data-lightbox-next data-i18n-aria="lightboxNextAria" data-i18n-title="lightboxNextAria" title="Next image">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+          <p class="lightbox-position" id="lightbox-position" aria-live="polite" aria-atomic="true"></p>
           <p class="lightbox-fallback" id="lightbox-fallback" data-i18n="projectScreenshotFallback" hidden>This screenshot is unavailable.</p>
           <p class="lightbox-caption" id="lightbox-caption" data-i18n="lightboxDefaultCaption">Screenshot preview</p>
         </div>

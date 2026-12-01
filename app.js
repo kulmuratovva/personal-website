@@ -282,7 +282,13 @@
     const caption = dialog.querySelector("#lightbox-caption");
     const fallback = dialog.querySelector("#lightbox-fallback");
     const closeButton = dialog.querySelector("[data-lightbox-close]");
+    const previousButton = dialog.querySelector("[data-lightbox-prev]");
+    const nextButton = dialog.querySelector("[data-lightbox-next]");
+    const position = dialog.querySelector("#lightbox-position");
     let activeTrigger = null;
+    let returnTrigger = null;
+    let activeSlides = [];
+    let activeIndex = 0;
 
     function currentCaption() {
       const shot = activeTrigger && activeTrigger.closest(".project-shot");
@@ -290,12 +296,63 @@
       return text ? text.textContent : "";
     }
 
+    function updatePosition() {
+      const dictionary = typeof CONTENT !== "undefined" ? CONTENT[document.documentElement.lang] : null;
+      const template = dictionary && dictionary.projectSlidePosition
+        ? dictionary.projectSlidePosition
+        : "{current} / {total}";
+      position.textContent = template
+        .replace("{current}", String(activeIndex + 1))
+        .replace("{total}", String(activeSlides.length));
+      previousButton.disabled = activeSlides.length < 2;
+      nextButton.disabled = activeSlides.length < 2;
+    }
+
+    function renderSlide() {
+      activeTrigger = activeSlides[activeIndex];
+      const image = activeTrigger && activeTrigger.querySelector("img");
+      updatePosition();
+      if (!image) {
+        preview.hidden = true;
+        fallback.hidden = false;
+        return;
+      }
+
+      preview.hidden = false;
+      fallback.hidden = true;
+      preview.src = image.currentSrc || image.src;
+      preview.alt = image.alt;
+      caption.textContent = currentCaption();
+    }
+
+    function moveSlide(direction) {
+      if (activeSlides.length < 2) return;
+      activeIndex = (activeIndex + direction + activeSlides.length) % activeSlides.length;
+      renderSlide();
+    }
+
+    function resetLightbox() {
+      preview.removeAttribute("src");
+      preview.alt = "";
+      preview.hidden = false;
+      fallback.hidden = true;
+      const focusTarget = returnTrigger;
+      activeTrigger = null;
+      returnTrigger = null;
+      activeSlides = [];
+      activeIndex = 0;
+      position.textContent = "";
+      previousButton.disabled = true;
+      nextButton.disabled = true;
+      if (focusTarget && focusTarget.isConnected) focusTarget.focus();
+    }
+
     function closeLightbox() {
       if (typeof dialog.close === "function" && dialog.open) dialog.close();
       else {
         dialog.removeAttribute("open");
-        if (activeTrigger) activeTrigger.focus();
-        activeTrigger = null;
+        dialog.removeAttribute("aria-modal");
+        resetLightbox();
       }
     }
 
@@ -309,14 +366,13 @@
     });
     document.querySelectorAll("[data-lightbox-trigger]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
-        const image = trigger.querySelector("img");
-        if (!image) return;
-        activeTrigger = trigger;
-        preview.hidden = false;
-        fallback.hidden = true;
-        preview.src = image.currentSrc || image.src;
-        preview.alt = image.alt;
-        caption.textContent = currentCaption();
+        const project = trigger.closest(".project-feature");
+        if (!project) return;
+        activeSlides = Array.from(project.querySelectorAll("[data-lightbox-trigger]"));
+        activeIndex = activeSlides.indexOf(trigger);
+        if (activeIndex < 0) return;
+        returnTrigger = trigger;
+        renderSlide();
         if (typeof dialog.showModal === "function") dialog.showModal();
         else {
           dialog.setAttribute("open", "");
@@ -326,8 +382,17 @@
       });
     });
     closeButton.addEventListener("click", closeLightbox);
+    previousButton.addEventListener("click", () => moveSlide(-1));
+    nextButton.addEventListener("click", () => moveSlide(1));
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && dialog.open) {
+      if (!dialog.open) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveSlide(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveSlide(1);
+      } else if (event.key === "Escape") {
         event.preventDefault();
         closeLightbox();
       }
@@ -335,19 +400,13 @@
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) closeLightbox();
     });
-    dialog.addEventListener("close", () => {
-      preview.removeAttribute("src");
-      preview.alt = "";
-      preview.hidden = false;
-      fallback.hidden = true;
-      if (activeTrigger) activeTrigger.focus();
-      activeTrigger = null;
-    });
+    dialog.addEventListener("close", resetLightbox);
     document.addEventListener("languagechange", () => {
       if (!activeTrigger) return;
       const image = activeTrigger.querySelector("img");
       caption.textContent = currentCaption();
       if (image) preview.alt = image.alt;
+      updatePosition();
     });
   }
 
