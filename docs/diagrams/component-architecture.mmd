@@ -13,7 +13,8 @@ flowchart TB
         ABOUT["about-contact.html"]
         ERR404["404.html"]
         CSS["styles.css"]
-        APPJS["app.js (Theme, Navigation, Carousels, Lightboxes, Reload & Form)"]
+        RELOAD["reload-guard.js (Early scroll restoration & reload redirect)"]
+        APPJS["app.js (Theme, Navigation, Carousels, Lightboxes & Form)"]
         I18N["i18n.js (Language Switcher)"]
         CONTENT["content.js (KK / RU / EN text & four project records)"]
         ICONS["assets/icons.svg (MIT icon sprite; page contacts use inline SVG)"]
@@ -49,6 +50,12 @@ flowchart TB
     CERTIFICATES --> CSS
     ABOUT --> CSS
     ERR404 --> CSS
+    HOME --> RELOAD
+    EDUCATION --> RELOAD
+    PROJECTS --> RELOAD
+    CERTIFICATES --> RELOAD
+    ABOUT --> RELOAD
+    ERR404 --> RELOAD
     HOME --> APPJS
     EDUCATION --> APPJS
     PROJECTS --> APPJS
@@ -66,7 +73,7 @@ flowchart TB
     APPJS --> MAILTO
     APPJS --> STORAGE
     APPJS --> THEME
-    APPJS --> NAVIGATION
+    RELOAD --> NAVIGATION
     APPJS --> OBSERVER
     HOME -. optional local images .-> IMAGES
     EDUCATION -. optional local photo .-> IMAGES

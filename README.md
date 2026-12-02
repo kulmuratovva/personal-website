@@ -22,7 +22,8 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
 ├── styles.css                 # Shared responsive styles and day/night themes
 ├── content.js                 # Local KK/RU/EN translation dictionaries
 ├── i18n.js                    # Applies translations and stores language choice
-├── app.js                     # Shared theme, navigation, carousels, image fallbacks, lightboxes, reload behavior, and form
+├── reload-guard.js            # Early scroll restoration and reload-to-home handling
+├── app.js                     # Shared theme, navigation, carousels, image fallbacks, lightboxes, and form
 ├── assets/
 │   ├── icons.svg              # Custom SVG icon sprite with MIT notice
 │   ├── images/                # Home portrait and university campus photo
@@ -34,7 +35,7 @@ The implementation uses semantic HTML5, locally maintained CSS, and vanilla Java
         └── language-sequence.mmd
 ```
 
-Each HTML page loads the same local `styles.css`, `content.js`, `i18n.js`, and `app.js`. `content.js` provides all translations as a JavaScript object. `i18n.js` updates visible strings, the document language and title, translated attributes, and the active navigation item. `app.js` handles the theme, mobile navigation, local image fallbacks, project carousels and screenshot lightbox, certificate preview zoom/lightbox, scroll reveals, reload-to-home behavior on secondary pages, and the client-side contact form. Contact icons are inline SVGs in the page markup. No page makes external JSON requests.
+Each HTML page loads the same local `styles.css`, `content.js`, `i18n.js`, and `app.js`; `reload-guard.js` runs early in the document head. `content.js` provides all translations as a JavaScript object. `i18n.js` updates visible strings, the document language and title, translated attributes, and the active navigation item. `app.js` handles the theme, mobile navigation, local image fallbacks, project carousels and screenshot lightbox, certificate preview zoom/lightbox, scroll reveals, and the client-side contact form. The reload guard disables browser scroll restoration, redirects reloads of secondary pages to `index.html`, and scrolls a reloaded Home page to the top. Ordinary links between pages are unaffected. Contact icons are inline SVGs in the page markup. No page makes external JSON requests.
 
 The Projects page presents MiniLMS, EqualWork, SmartMed, and Animal Adoption Outcome Prediction, with one to three local interface screenshots per project. Each gallery displays one screenshot at a time with localized arrow controls; clicking a screenshot opens a captioned lightbox. The MiniLMS previews have sample account details obscured for privacy. The portrait fills the Home hero background, and the university photo appears as an Education banner. Each of the five Cisco certificates has a full-view image preview with zoom controls alongside its PDF link. GitHub, LinkedIn, and email contacts are inline accessible icon links with translated names. Refreshing a secondary page redirects to `index.html`; normal links between pages remain unaffected.
 

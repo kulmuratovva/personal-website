@@ -7,21 +7,6 @@
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector(".primary-nav");
 
-  function redirectReloadedSubpage() {
-    if (document.body.dataset.page === "home") return;
-
-    const navigationEntries = window.performance &&
-      typeof window.performance.getEntriesByType === "function"
-      ? window.performance.getEntriesByType("navigation")
-      : [];
-    const isReload = navigationEntries.length
-      ? navigationEntries[0].type === "reload"
-      : Boolean(window.performance && window.performance.navigation &&
-        window.performance.navigation.type === 1);
-
-    if (isReload) window.location.replace("index.html");
-  }
-
   function initHomeHeaderScroll() {
     const header = document.querySelector(".site-header");
     if (!header || document.body.dataset.page !== "home") return;
@@ -34,7 +19,6 @@
     window.addEventListener("scroll", updateHeader, { passive: true });
   }
 
-  redirectReloadedSubpage();
   initHomeHeaderScroll();
 
   function getSavedTheme() {

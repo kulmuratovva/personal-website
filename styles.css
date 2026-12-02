@@ -1731,6 +1731,18 @@ h6 {
   margin-bottom: 19px;
 }
 
+body[data-page="about"] .profile-panel > h2.eyebrow {
+  color: var(--text);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+
+body[data-page="about"] .profile-panel > h2.eyebrow::before {
+  content: none;
+}
+
 .plain-list,
 .interest-list {
   display: grid;
@@ -2397,7 +2409,7 @@ h6 {
 }
 
 .highlight-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.08fr) repeat(2, minmax(0, 1fr));
   align-items: stretch;
 }
 
@@ -2423,7 +2435,7 @@ h6 {
 }
 
 .highlight-card:first-child {
-  grid-column: span 2;
+  grid-column: auto;
 }
 
 .section-link-card,
@@ -2756,6 +2768,10 @@ h6 {
   .highlight-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .highlight-card:first-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 900px) {
@@ -2872,10 +2888,38 @@ h6 {
   }
 }
 
-body[data-page="projects"] .project-list {
-  background: linear-gradient(155deg, #ffffff 0%, #f4f8f5 24%, #d9e8dd 52%, #91b79d 76%, #1c6040 100%);
+body[data-page="projects"] {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f9f6 18%, #dcebe0 38%, #a9cdb2 60%, #5d9c70 82%, #176346 100%);
+  background-attachment: fixed;
 }
 
-[data-theme="dark"] body[data-page="projects"] .project-list {
-  background: linear-gradient(155deg, #172128 0%, #1d2b2e 25%, #203a33 55%, #164a36 78%, #0d3526 100%);
+[data-theme="dark"] body[data-page="projects"] {
+  background: linear-gradient(145deg, #172128 0%, #1d2b2e 22%, #203a33 48%, #18563b 74%, #0d3526 100%);
+  background-attachment: fixed;
+}
+
+body[data-page="projects"] .page-intro {
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, var(--surface), var(--surface-soft));
+  box-shadow: var(--shadow);
+}
+
+body[data-page="projects"] .project-list {
+  background: transparent;
+}
+
+body:not([data-page="home"]):not([data-page="education"]) p.eyebrow {
+  display: none;
+}
+
+body:not([data-page="home"]):not([data-page="education"]) p.eyebrow::before {
+  content: none;
+}
+
+body:not([data-page="home"]):not([data-page="education"]) .page-intro,
+body:not([data-page="home"]):not([data-page="education"]) .section-heading {
+  border-left: 0;
+  padding-left: 0;
 }
