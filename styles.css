@@ -2871,3 +2871,11 @@ h6 {
     animation-iteration-count: 1 !important;
   }
 }
+
+body[data-page="projects"] .project-list {
+  background: linear-gradient(155deg, #ffffff 0%, #f4f8f5 24%, #d9e8dd 52%, #91b79d 76%, #1c6040 100%);
+}
+
+[data-theme="dark"] body[data-page="projects"] .project-list {
+  background: linear-gradient(155deg, #172128 0%, #1d2b2e 25%, #203a33 55%, #164a36 78%, #0d3526 100%);
+}
