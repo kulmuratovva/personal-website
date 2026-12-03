@@ -1057,11 +1057,6 @@ h6 {
   box-shadow: var(--shadow);
 }
 
-.project-feature-reverse .project-media,
-.project-feature-reverse .project-copy {
-  order: initial;
-}
-
 .topic-visual {
   position: relative;
   min-height: 285px;
@@ -2595,14 +2590,6 @@ body[data-page="about"] .profile-panel > h2.eyebrow::before {
   border-radius: 24px;
 }
 
-.project-feature-reverse .project-media {
-  order: 2;
-}
-
-.project-feature-reverse .project-copy {
-  order: 1;
-}
-
 .project-copy {
   padding: 8px;
 }
@@ -2782,10 +2769,6 @@ body[data-page="about"] .profile-panel > h2.eyebrow::before {
     gap: 18px;
   }
 
-  .project-feature-reverse .project-media,
-  .project-feature-reverse .project-copy {
-    order: initial;
-  }
 }
 
 @media (max-width: 760px) {
@@ -2890,10 +2873,6 @@ body[data-page="about"] .profile-panel > h2.eyebrow::before {
   }
 }
 
-[data-theme="dark"] body[data-page="projects"] .project-list {
-  background: transparent;
-}
-
 body:not([data-page="home"]):not([data-page="education"]) p.eyebrow {
   display: none;
 }
@@ -2906,6 +2885,25 @@ body:not([data-page="home"]):not([data-page="education"]) .page-intro,
 body:not([data-page="home"]):not([data-page="education"]) .section-heading {
   border-left: 0;
   padding-left: 0;
+}
+
+body[data-page="projects"] {
+  background: linear-gradient(145deg, #ffffff 0%, #f5f9f6 18%, #dcebe0 38%, #a9cdb2 60%, #5d9c70 82%, #176346 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body[data-page="projects"] {
+  background: linear-gradient(145deg, #172128 0%, #1d2b2e 22%, #203a33 48%, #18563b 74%, #0d3526 100%);
+  background-attachment: fixed;
+}
+
+body[data-page="projects"] .project-list {
+  background: transparent;
+  border-top: 0;
+}
+
+body[data-page="projects"] .page-intro {
+  border-left: 1px solid var(--border);
 }
 
 /* ==========================================================================
@@ -2952,6 +2950,14 @@ body[data-page="about"] .page-intro .page-lead { position: relative; z-index: 1;
   font-size: 1.25rem; letter-spacing: 0.02em;
   box-shadow: 0 0 0 10px var(--accent-soft), var(--shadow);
   animation: coreFloat 5s ease-in-out infinite;
+}
+.orbit-core svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
 }
 .orbit-ring {
   position: absolute; border-radius: 50%;
