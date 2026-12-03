@@ -566,6 +566,16 @@
     });
   }
 
+  function initCardSpotlight() {
+    document.querySelectorAll(".interest-card, .goal-card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+      }, { passive: true });
+    });
+  }
+
   function initFooterYear() {
     document.querySelectorAll(".current-year").forEach((element) => {
       element.textContent = String(new Date().getFullYear());
@@ -580,5 +590,70 @@
   initProjectLightbox();
   initCertificateLightbox();
   initContactForm();
+  initCardSpotlight();
   initFooterYear();
+})();
+
+
+(function () {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll progress line
+  try {
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    let ticking = false;
+    const update = function () {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  } catch (error) { /* decorative only */ }
+
+  // Count-up numbers and chart bars; final values are already in the markup
+  const counters = document.querySelectorAll("[data-count]");
+  const charts = document.querySelectorAll(".mini-chart");
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  const format = function (value, decimals) {
+    const fixed = value.toFixed(decimals);
+    return decimals ? fixed : fixed.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  };
+  const run = function (el) {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const start = performance.now();
+    const step = function (now) {
+      const t = Math.min(1, (now - start) / 1200);
+      el.textContent = format(target * (1 - Math.pow(1 - t, 3)), decimals);
+      if (t < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  };
+
+  try {
+    document.documentElement.classList.add("js-chart");
+    counters.forEach(function (el) { el.textContent = format(0, parseInt(el.dataset.decimals || "0", 10)); });
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        if (entry.target.matches("[data-count]")) run(entry.target);
+        else entry.target.classList.add("is-in");
+      });
+    }, { threshold: 0.35 });
+    counters.forEach(function (el) { io.observe(el); });
+    charts.forEach(function (el) { io.observe(el); });
+  } catch (error) {
+    document.documentElement.classList.remove("js-chart");
+    counters.forEach(function (el) {
+      el.textContent = format(parseFloat(el.dataset.count), parseInt(el.dataset.decimals || "0", 10));
+    });
+  }
 })();
